@@ -16,6 +16,9 @@ Note that we don't combine the main with ray_trainer as ray_trainer is used by o
 """
 
 import os
+os.environ["NCCL_TIMEOUT"] = "7200"
+os.environ["TORCH_DISTRIBUTED_TIMEOUT"] = "7200"
+
 import socket
 
 import hydra
@@ -39,6 +42,13 @@ def main(config):
     Args:
         config_dict: Hydra configuration dictionary containing training parameters.
     """
+
+    # --- 新增验证代码 Start ---
+    print("="*50)
+    print(f"⚠️ [DEBUG CHECK] NCCL_TIMEOUT: {os.environ.get('NCCL_TIMEOUT', 'Not Set')}")
+    print(f"⚠️ [DEBUG CHECK] TORCH_DISTRIBUTED_TIMEOUT: {os.environ.get('TORCH_DISTRIBUTED_TIMEOUT', 'Not Set')}")
+    print("="*50)
+    # --- 新增验证代码 End ---
     run_ppo(config)
 
 

@@ -67,6 +67,7 @@ def default_compute_score(
         "numina_synthetic_amc",
         "numina_cn_k12",
         "numina_olympiads",
+        "numina_math", # 新增
     ]:
         from . import prime_math
 
@@ -102,6 +103,10 @@ def default_compute_score(
         from . import search_r1_like_qa_em
 
         res = search_r1_like_qa_em.compute_score(solution_str, ground_truth)
+    elif data_source in ("b8_qc_chunk_relevance", "expert_chunk_relevance"):
+        from . import chunk_relevance
+
+        res = chunk_relevance.compute_score(solution_str, ground_truth)
 
     else:
         raise NotImplementedError(f"Reward function is not implemented for {data_source=}")
